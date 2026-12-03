@@ -2,14 +2,14 @@
 
 A Chrome extension that saves ordinary, unencrypted video and audio media already exposed by supported pages. It lets you pick an observed quality and saves the result to your own computer. It also saves the original photos from loaded X and Weibo posts. This repository is the **corresponding-source offer location** for the extension and holds the public documentation, the privacy policy and the per-version source delivery archive.
 
-Corresponding source archive for this release: **1.1.27** · [Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md)
+Corresponding source archive for this release: **1.1.30** · [Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md)
 
 ## How it is priced
 
 - **Free to install. No account required.**
 - An unregistered user gets **3 completed video downloads**. After the third one, a **1 hour countdown** starts; when it reaches zero the counter resets and you get 3 more.
 - **X and Weibo photo downloads are free and do not use video quota**, including during a video cooldown.
-- **Registration is optional.** It removes the countdown entirely. One-time payment: **$6.99** through Stripe, or **¥28** through WeChat. Prices are shown in the extension's settings page and are the authoritative values.
+- **Registration is optional.** It removes the countdown entirely. One-time payment: **$6.99** through Stripe, or **¥28** through WeChat. Prices are shown in the extension's settings page and are the authoritative values. A license can be reactivated on the same device after reinstalling the extension.
 - The license service enforces the free quota against a random client ID stored locally by the extension. Clearing extension data or reinstalling may create a new ID and reset the quota; cross-reinstall prevention is not promised. A download counts only when it completes; cancelling a download does not consume quota.
 - Media detection happens locally in your browser. Photo downloads do not contact the license service.
 
@@ -20,7 +20,8 @@ Corresponding source archive for this release: **1.1.27** · [Changelog](CHANGEL
 - Detects ordinary HTML5 video and audio that supported pages expose to the browser. It does not unlock media that a site does not make available.
 - Lists the qualities that were actually observed, with real resolution and size when the server provides them. Missing data is shown as unknown rather than guessed.
 - Saves directly to Chrome's download location through the extension's own offscreen executor — no intermediate save dialog, no half-written file left behind if the download fails or is cancelled.
-- Pause, resume and cancel from the panel; task state survives closing the popup and reloading the page.
+- Pause, resume and cancel from the panel; task state survives closing the popup and reloading the page. Queued tasks can be reordered or removed from the panel, and failed tasks offer one-click retry and redacted diagnostics.
+- Full bilingual (Chinese / English) and Light / Dark / System theme support across the popup, settings page, and first-run notice, with a permanent Settings button in the popup header.
 - One download button on the page player, with the quality menu right next to it, and a short confirmation when the download starts.
 - Re-clicking a video that is already downloading is refused instead of creating a second task.
 
@@ -29,7 +30,7 @@ Corresponding source archive for this release: **1.1.27** · [Changelog](CHANGEL
 | Platform | What you get |
 | --- | --- |
 | **YouTube** | Not supported: no page controls or downloads, including Shorts, embedded players and media CDN sources. |
-| **Bilibili** | Complete quality list for the signed-in account, filled in from the page's own same-origin `playurl` result. Same-size `avc1`/`hvc1`/`av01` encodes collapse into one row. Sizes come from real probes. |
+| **Bilibili** | Complete quality list for the signed-in account (including multi-part `p=` videos), filled in from the page's own same-origin `playurl` result. Same-size `avc1`/`hvc1`/`av01` encodes collapse into one row. Sizes come from real probes. |
 | **X / Twitter** | Videos from posts already loaded on the page, with a download entry in the top-right corner of each post. The main video and comment videos are distinguished. Post photos and the foreground photo viewer have a one-click original-size save button. One text entry above the photo group saves the whole post as a ZIP; single-photo and batch photo downloads are free. |
 | **Weibo** | Videos from posts already loaded on the page, same top-right entry, main post first and comments collapsed by default. Post photos use the same hover single-photo button and one text batch entry above the photo group as X. |
 
@@ -81,12 +82,12 @@ Do not load two builds of this extension at the same time; they share in-page el
 
 ## Corresponding source
 
-The corresponding-source archive for version 1.1.27 is linked below. Source publication and Chrome Web Store approval are separate:
+The corresponding-source archive for version 1.1.30 is linked below. Source publication and Chrome Web Store approval are separate:
 
-- [WebVideoDownloaderFlow-corresponding-source-1.1.27.zip](https://github.com/JohnWish1590/web-video-downloader-flow-source/releases/download/v1.1.27/WebVideoDownloaderFlow-corresponding-source-1.1.27.zip)
+- [WebVideoDownloaderFlow-corresponding-source-1.1.30.zip](https://github.com/JohnWish1590/web-video-downloader-flow-source/releases/download/v1.1.30/WebVideoDownloaderFlow-corresponding-source-1.1.30.zip)
 - SHA-256: recorded in the release asset `ARCHIVE-HASHES.json` and verified after downloading the public asset.
 
-The v1.1.27 source archive is the corresponding-source snapshot for the v1.1.27 runtime. Archive hashes are provided as a separate release asset.
+The v1.1.30 source archive is the corresponding-source snapshot for the v1.1.30 runtime. Archive hashes are provided as a separate release asset.
 
 Every release also carries an `ARCHIVE-HASHES.json` record. The archive embeds `README.md`, `CHANGELOG.md` and `PRIVACY.md` as of this version. The archive contains the application source used by the runtime, recorded third-party source materials, build records, license notices and the corresponding-source delivery record. It is not the Chrome Web Store upload package and it is not the private development workspace.
 
@@ -96,7 +97,7 @@ Rebuilding from that archive is documented in `BUILD-FROM-SOURCE.md` inside it.
 
 - [Privacy policy](PRIVACY.md)
 
-Summary: media discovery and download processing happen in your browser. If you use the free quota or register, the extension sends a random client identifier, a random device identifier, an authorization token and a short operation identifier to the license service over HTTPS. It does not send page content or downloaded media. Stripe handles card details on its own checkout page.
+Summary: media discovery and download processing happen in your browser. If you use the free quota or register, the extension sends a random client identifier, a random device identifier, an authorization token, a short operation identifier, and (during optional license activation only) a hashed coarse device fingerprint for same-device reinstall recovery to the license service over HTTPS. It does not send page content or downloaded media. Stripe handles card details on its own checkout page.
 
 ## License and third-party components
 
