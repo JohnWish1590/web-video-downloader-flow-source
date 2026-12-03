@@ -1,6 +1,6 @@
 # Web Video Downloader Flow Privacy Policy
 
-Effective date: 2026-11-06
+Effective date: 2026-12-03
 
 Web Video Downloader Flow helps a user discover video media on the webpage they are viewing, choose an available quality, and save media that the user is authorized to save. This policy describes the extension and its optional license service.
 
@@ -11,7 +11,7 @@ The extension may process the following information to provide its visible downl
 - video elements, media URLs, titles, dimensions, sizes, thumbnails, and related request metadata on the current webpage;
 - the current page URL or referrer when it is required to request media selected by the user;
 - language/theme settings, short-lived task state, and temporary media metadata stored in Chrome storage;
-- a random client identifier, a random device identifier, a license key entered by the user, an authorization token, and a short download operation identifier when the optional access service is enabled.
+- a random client identifier, a random device identifier, a license key entered by the user, an authorization token, a short download operation identifier, and (during optional license activation only) a SHA-256 hashed coarse device fingerprint (platform, CPU core count, device memory, and time zone) used solely to allow reactivating an existing license on the same device after reinstalling the extension.
 
 YouTube downloads are unsupported, including Shorts, embedded players and media CDN sources. YouTube page scripts are excluded and the background rejects these sources and stored task retries. TikTok and Douyin remain unsupported. X/Weibo photo URLs and post metadata are processed locally for original-photo saving and ZIP names.
 
@@ -19,7 +19,7 @@ Page media discovery and download task processing are performed for the user-fac
 
 ## Optional authorization service
 
-When the user uses the free quota or enters an optional license key, the extension communicates over HTTPS with the Web Video Downloader Flow Cloudflare Worker. The service receives the product identifier, random client/device identifiers, the submitted license key during activation, an authorization token when present, and the minimum status/operation information required to enforce the free quota and registered access. It does not receive the media file downloaded by the user or the full contents of the webpage.
+When the user uses the free quota or enters an optional license key, the extension communicates over HTTPS with the Web Video Downloader Flow authorization service. The service receives the product identifier, random client/device identifiers, the submitted license key and hashed coarse device fingerprint during activation, an authorization token when present, and the minimum status/operation information required to enforce the free quota and registered access. It does not receive the media file downloaded by the user or the full contents of the webpage.
 
 The extension stores the returned authorization token and cached status locally in Chrome storage. Removing the extension or clearing its site/extension data removes those local values. Server-side license and transaction records may be retained as needed to prevent reuse, provide support, secure the service, meet accounting obligations, or comply with law.
 
@@ -45,4 +45,4 @@ The extension can be used without registration. Video downloads contact the lice
 
 ## English summary
 
-Web Video Downloader Flow processes webpage media metadata and user-selected download requests to provide its downloader UI. Optional authorization sends random client/device identifiers and license information to the configured Cloudflare Worker over HTTPS; it does not receive page content or downloaded media. Stripe handles card details on its own checkout page. We do not sell data, use it for targeted advertising, or execute remote code. Contact `cheung.cn@gmail.com` for privacy questions.
+Web Video Downloader Flow processes webpage media metadata and user-selected download requests to provide its downloader UI. Optional authorization sends random client/device identifiers, license information, and (on activation only) a hashed coarse device fingerprint for same-device reinstall recovery to the authorization service over HTTPS; it does not receive page content or downloaded media. Stripe handles card details on its own checkout page. We do not sell data, use it for targeted advertising, or execute remote code. Contact `cheung.cn@gmail.com` for privacy questions.
