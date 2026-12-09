@@ -2,7 +2,9 @@
 
 A fast, lightweight Chrome extension that saves unencrypted web videos directly as **MP4**, extracts **M4A audio**, downloads **SRT/VTT subtitles**, and saves original photos from loaded X and Weibo posts — 100% locally in your browser with **no companion app**.
 
-Corresponding source archive for this release: **1.2.0** · [Product Page](https://johnwish1590.github.io/web-video-downloader-flow-source/) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md)
+Corresponding source archive for this release: **1.2.0** · [Product Page](https://johnwish1590.github.io/web-video-downloader-flow-source/) · [Pricing &amp; Upgrade](https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md)
+
+![Web Video Downloader Flow in-browser pipeline](docs/assets/feature-flow-en.gif)
 
 ## Pricing
 
