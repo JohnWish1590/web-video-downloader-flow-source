@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web Video Downloader Flow — Save Web Videos as MP4, M4A Audio & Subtitles</title>
+  <meta name="description" content="Lightweight Chrome extension to download HLS/M3U8, DASH, and web videos directly as MP4, extract M4A audio & SRT subtitles, and save original X photos. No companion app required.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --soft: #eef3fb;
+      --line: #dbe3ef;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c2e;
+        --soft: #1b2840;
+        --line: #273652;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-dark: #3b82f6;
+        --ok: #34d399;
+        --ok-bg: #0f2922;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 16px; color: var(--ink); text-decoration: none; }
+    .brand-dot { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 64px 0 48px; text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12.5px; font-weight: 650; margin-bottom: 18px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 auto 16px; max-width: 780px; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 10px; font-weight: 650; font-size: 15px; text-decoration: none; transition: transform .12s ease, background .12s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .meta-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 26px; font-size: 13px; color: var(--muted); }
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+    .price-card.featured { border: 2px solid var(--accent); }
+    .price { font-size: 36px; font-weight: 800; margin: 8px 0 4px; }
+    .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 7px; }
+    .note-box { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; font-size: 13.5px; color: var(--muted); }
+    footer { padding: 30px 0 44px; border-top: 1px solid var(--line); margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#"><span class="brand-dot">W</span>Web Video Downloader Flow</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/PRIVACY.md">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill">v1.2.0 · 100% In-Browser · Zero Companion App</div>
+        <h1>Download Web Videos as MP4 — Right Inside Chrome</h1>
+        <p class="lead">Save HLS (M3U8), DASH (MPD), and adaptive streams as native MP4 files ready for macOS, iPhone, and video editors. Extract M4A audio, grab SRT subtitles, and save original X photos — all in a 1.1 MB extension.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc">Add to Chrome — Free</a>
+          <a class="btn btn-ghost" href="https://github.com/JohnWish1590/web-video-downloader-flow-source">Corresponding Source on GitHub</a>
+        </div>
+        <div class="meta-strip">
+          <span>✓ Native MP4 output (H.264/HEVC + AAC)</span>
+          <span>✓ 5 free videos / hour</span>
+          <span>✓ Unlimited free photos &amp; subtitles</span>
+          <span>✓ $6.99 one-time · 3 devices</span>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Built for Real Everyday Downloads</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Native MP4 — No Companion App</h3>
+            <p>Remuxes HLS (including AES-128 &amp; separate audio tracks) and static DASH streams directly into standard .mp4 files inside Chrome. No desktop installer, no antivirus warnings, automatic .mkv fallback for VP9/AV1.</p>
+          </div>
+          <div class="card">
+            <h3>One-Click M4A Audio &amp; Subtitles</h3>
+            <p>Extract clean M4A audio tracks from any detected video without re-encoding. Detect HTML5, HLS, and DASH subtitle tracks and save them as .srt or .vtt for free.</p>
+          </div>
+          <div class="card">
+            <h3>Fast Multi-Segment HLS</h3>
+            <p>Bounded 4-way concurrent segment prefetch speeds up 1080p and 4K HLS downloads while supporting pause, resume, queue reordering, and clean cancellation.</p>
+          </div>
+          <div class="card">
+            <h3>Reddit, Vimeo, Twitch &amp; X</h3>
+            <p>Automatically merges Reddit's separate video and audio streams with sound, supports Vimeo, Twitch VODs &amp; Clips, Dailymotion, and gives X users unlimited original photo &amp; post ZIP downloads.</p>
+          </div>
+          <div class="card">
+            <h3>Honest Quality &amp; Progress</h3>
+            <p>Shows only real detected resolutions, file sizes, and live transfer progress. Never invents bitrate numbers or leaves half-written files on disk.</p>
+          </div>
+          <div class="card">
+            <h3>Local-First &amp; Transparent</h3>
+            <p>All media detection and muxing runs locally in your browser. No ads, no browsing-history tracking, and full corresponding source published on GitHub for every release.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, Fair Pricing</h2>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Free Forever</h3>
+            <div class="price">$0 <small>no account needed</small></div>
+            <ul>
+              <li><strong>5 completed video downloads per hour</strong> (auto-resets every 60 minutes)</li>
+              <li><strong>Unlimited free</strong> X original photos &amp; batch ZIPs</li>
+              <li><strong>Unlimited free</strong> SRT / VTT subtitle downloads</li>
+              <li>Full 1080p / 4K MP4 &amp; M4A quality — no watermarks</li>
+              <li>Cancelled downloads never consume quota</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <h3>Lifetime License</h3>
+            <div class="price">$6.99 <small>one-time payment · no subscription</small></div>
+            <ul>
+              <li>Removes the hourly video cooldown permanently</li>
+              <li>Valid on <strong>up to 3 devices</strong> (macOS, Windows, Linux)</li>
+              <li>Same-device reinstall reactivation &amp; 1-click device deactivation</li>
+              <li>Self-service license recovery with your Stripe receipt email &amp; order ID</li>
+              <li>Secure Stripe checkout — instant license key delivery</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Important Notes &amp; FAQ</h2>
+        <div class="note-box">
+          <p><strong>Does it support YouTube, TikTok, or DRM-protected streams?</strong><br>
+          No. Per Chrome Web Store policy, YouTube (including Shorts, embeds, and CDN streams), TikTok, Douyin, DRM-encrypted videos, paywalls, and login-restricted content are not supported. Use Web Video Downloader Flow only for media you are legally authorized to save.</p>
+          <p style="margin-top:12px;"><strong>Need support or license help?</strong><br>
+          Open an issue on <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/issues">GitHub Issues</a> or email <a href="mailto:cheung.cn@gmail.com">cheung.cn@gmail.com</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Web Video Downloader Flow · Not affiliated with Google, X, Reddit, Vimeo, or Twitch.</span>
+      <span>
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/PRIVACY.md">Privacy Policy</a> ·
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/CHANGELOG.md">Changelog</a> ·
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source">GitHub</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
