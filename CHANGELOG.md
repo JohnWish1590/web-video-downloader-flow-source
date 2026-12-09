@@ -1,6 +1,6 @@
 # Changelog · Web Video Downloader Flow
 
-## 1.2.0 — 2026-12-09（本地候选）
+## 1.2.0 — 2026-12-09（源码已公开；商店待审核）
 
 - **默认输出 MP4（零外部依赖）**：新增纯本地流式 ISO BMFF 封装器，HLS（含 AES-128 加密分段与分离音轨）、静态未加密 DASH 与自适应流默认无损输出为 `.mp4`（H.264/HEVC + AAC），原生兼容 macOS、iPhone 与主流剪辑软件；不兼容编码（如 VP9/AV1）自动回退 `.mkv`。
 - **一键提取纯音频（M4A）与字幕下载（SRT/VTT）**：支持直接从 HLS、DASH、自适应流或 MP4 中无损提取 `.m4a` 纯音频；支持识别 HTML5 `<track>`、HLS 与 DASH 字幕轨并免费导出为 `.srt` / `.vtt`。
@@ -8,6 +8,8 @@
 - **海外主流站点适配**：新增 Reddit（`v.redd.it` 音视频分离自动合并带声 MP4）、Vimeo、Twitch（VOD/Clips）、Dailymotion 的页面下载入口与识别增强；继续严格排除 YouTube、TikTok 与抖音。
 - **10 国语言商店本地化与海外体验优化**：新增 Chrome 原生 `_locales`（英/简中/繁中/日/韩/西/法/德/葡/俄 10 语种）；英文模式下隐藏仅限国内使用的微博目录项；将首次使用须知改为弹窗内嵌一键确认（保留完整须知页），取消安装时强弹整页打断；新增下载满 5 次后的轻量可关闭商店评分引导条。
 - **更宽松的免费额度与 3 设备授权**：免费额度提升至 **每小时 5 次视频下载**，图片与字幕不限次免费下载；注册码升级为支持 **最多 3 台设备**，并在设置页新增一键解绑当前设备与 Stripe 邮箱+订单号自助找回。
+- 2026-12-09 发布前检查：`npm run test:replacement` 6/6、`npm run test:baseline` 32/32、`node tests/mp4-and-audio-muxer.cjs` PASS、`npm run test:boundary` PASS（71 个文件、18 个 Manifest 引用、10 项许可材料）、`npm run release:verify` PASS、`node tests/popup-version.cjs` 确认固定加载目录显示 `v1.2.0`。
+- 2026-12-09 已公开 GitHub `v1.2.0` 对应源码并启用英文产品官网（GitHub Pages），下载后的 SHA-256 与本地一致；哈希与完整记录见 `build-records/release-1.2.0.md`。商店 1.2.0 已上传、更新英文商店说明与官网链接并提交审核（通过后自动发布，未勾选跳过审核）。
 
 ## 1.1.30 — 2026-12-03（源码已公开；商店已发布）
 
