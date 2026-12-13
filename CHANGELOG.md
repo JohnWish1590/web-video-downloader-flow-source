@@ -1,6 +1,42 @@
 # Changelog · Web Video Downloader Flow
 
-## 1.2.0 — 2026-12-09（源码已公开；商店待审核）
+All notable public releases and engineering milestones for **Web Video Downloader Flow**.
+
+## 1.2.4 — 2026-12-13（源码已公开；商店已提交审核）
+
+> **Summary of all upgrades since the previous public release (`1.2.0` → `1.2.4`)**
+> This release delivers full MP4 A/V sync preservation (`edts`/`elst`), a hardened segmented subtitle engine covering discontinuity & clock-reset edge cases, smart silent-video detection, exact saved-filename display, reliable audio-only retries, and flicker-free popup task controls.
+
+### Highlights & Changes in 1.2.4
+- **Timeline-safe HLS subtitles across discontinuities**: Detects whether a post-discontinuity subtitle segment continues the full-video clock or resets to zero (from the first spoken segment), preventing double-shifted timestamps while preserving exact elapsed offsets on real resets and deduplicating cues that span segment boundaries.
+- **Strict subtitle integrity & error-page rejection**: Validates `X-TIMESTAMP-MAP` syntax and rejects damaged cue blocks, invalid timestamps, or error-page responses in both segmented and single-file WebVTT subtitles, while continuing to support valid silent segments and missing header blank lines.
+- **Slow-start audio retry fidelity**: Tracks pre-task download failures by video ID across popup polling refreshes so immediately retrying a slow-failing `.m4a` request always retries as `audioOnly: true` instead of reverting to a video download.
+- **Zero focus loss on dynamic popup updates**: Reconciles popup groups and unchanged task cards in place so late-arriving subtitles, thumbnail updates, or sibling task additions/removals never detach focused task buttons (`Retry`, `Copy diagnostic`, `Settings`).
+- **Website & documentation refresh**: Added the 20.5-second 1080p English product walkthrough video to the official product page (while keeping the bilingual in-browser pipeline diagram in the Features section), rewrote the public GitHub README and Changelog, and published the verified `v1.2.4` corresponding-source archive.
+- **Verification**: `npm run test:replacement` 6/6 PASS, `npm run test:baseline` 32/32 PASS, `node tests/mp4-and-audio-muxer.cjs` PASS, `npm run test:access` PASS, `npm run test:access-browser` PASS, `npm run test:boundary` PASS, `npm run release:verify` PASS, `node tests/popup-version.cjs` `v1.2.4 PASS`.
+
+## 1.2.3 — 2026-12-13（本地候选，已并入 1.2.4）
+
+- **分段 HLS 字幕时间轴重置修复**：按播放列表累计时长跟踪 `#EXT-X-DISCONTINUITY` 与隐式 `MPEGTS` 回退重置（区分 33-bit 正常回绕），保证跨段台词时间准确且相同台词不被误去重。
+- **WebVTT 缺失头部空行兼容**：重构 `splitVttHeaderAndBody()`，仅识别标准头字段，不再吞掉缺少头部空行的首段对白，同时继续拦截畸形正文。
+- **音频任务创建前失败状态恢复**：区分 `video` / `audio` 准备状态，启动失败后立即恢复「仅音频 .m4a」按钮标签与可点击状态，并保留主重试按钮的 `audioOnly` 模式。
+- **弹窗失败任务按钮 DOM 复用**：`syncCard()` 就地复用 `.btn-retry`、`.btn-open-settings`、`.btn-diagnostic`、排队按钮与错误提示 DOM，消除 1 秒轮询导致的按钮重建与焦点丢失。
+
+## 1.2.2 — 2026-12-12（本地候选，已并入 1.2.4）
+
+- **分段 HLS WebVTT 偏移与严格校验**：解析并应用每段 `X-TIMESTAMP-MAP` 偏移，改在偏移还原后的 cue 级别按 `startMs|endMs|text` 去重，并对畸形分段明确报错（合法静音段正常放行）。
+- **纯音频失败任务重试保真**：修复 `retryFailedTask()` 与 `createDefaultTask()`，重试已创建的 `.m4a` 失败任务时完整保留 `audioOnly` 与 `outputFormat`。
+- **延后字幕自动刷新与无音轨智能隐藏**：将 `subtitles` 与 `hasAudio` 纳入弹窗卡片结构键；覆盖 DASH 无音轨、HLS 纯视频 `CODECS`、无 `audioUrl` 自适应流、X `tweet_video` 动图及 faststart MP4 `moov`/`hdlr` 检测，确认无音轨时自动隐藏 `.btn-audio`。
+- **重名自动编号真实文件名回写**：`waitForDownload()` 读取 Chrome 最终落盘路径，在 `save_default_download` 与 `download_subtitle` 中回写 `conflictAction: 'uniquify'` 后的真实文件名（如 `旅行 (1).mp4`），并过滤无扩展名临时路径。
+
+## 1.2.1 — 2026-12-12（本地候选，已并入 1.2.4）
+
+- **修复 MP4 音画起点偏移丢失（A/V 同步）**：在 `src/mp4-muxer.mjs` 中新增 ISO/IEC 14496-12 Edit List（`edts`/`elst`）支持，统一计算所有有效轨基准起点并保留音视频起始时间差与 B 帧偏移；经 `ffprobe` 与 `ffmpeg -xerror` 实测音频延后 +2.0s 与视频延后 +1.5s 准确还原。
+- **加固字幕完整性与错误页面拦截**：移除静默 600 分段截断（上限提升至 5,000 分段），分段失败重试一次后明确报错；拦截 `text/html` / JSON 登录页或错误页，避免误存伪字幕。
+- **优化弹窗首屏布局、空状态与任务终点**：按页面真实状态呈现空状态提示；将主题切换统一收进设置页，弹窗顶栏精简为权限状态 + 中英文切换单行栏；已完成任务显示真实保存文件名/目录并保留「在文件夹中显示」，失败任务附带按错误类型区分的可执行下一步提示。
+- **修复重复打开使用须知标签页**：未确认须知时触发下载拦阻会先复用已打开的 `welcome.html` 标签页。
+
+## 1.2.0 — 2026-12-09（源码已公开；商店已发布）
 
 - **默认输出 MP4（零外部依赖）**：新增纯本地流式 ISO BMFF 封装器，HLS（含 AES-128 加密分段与分离音轨）、静态未加密 DASH 与自适应流默认无损输出为 `.mp4`（H.264/HEVC + AAC），原生兼容 macOS、iPhone 与主流剪辑软件；不兼容编码（如 VP9/AV1）自动回退 `.mkv`。
 - **一键提取纯音频（M4A）与字幕下载（SRT/VTT）**：支持直接从 HLS、DASH、自适应流或 MP4 中无损提取 `.m4a` 纯音频；支持识别 HTML5 `<track>`、HLS 与 DASH 字幕轨并免费导出为 `.srt` / `.vtt`。
@@ -60,7 +96,7 @@
 
 - 修复面板底部版本号写死为 1.1.18：现在直接显示已安装扩展 Manifest 的实际版本，后续更新自动同步。
 - 发布边界检查加入版本显示规则，拒绝写死版本号。固定加载目录继续使用 chrome-extension/；商店已安装版本需发布更新后才能获得此修复。
-- 整理本地开发目录：删除历史 release-staging、临时浏览器/下载档案、过期交接与迁移记录；保留源码、测试、必要构建证据、固定加载目录和 `special-archives/支持油管全功能/`。注册码生成器与 Cloudflare Worker 源码统一移到 `授权与注册码/`，不改变运行逻辑或线上服务。
+- 整理本地开发目录：清理历史构建暂存、临时浏览器档案与过期交接记录，保留源码、测试、必要构建证据与固定加载目录，公开与私有边界进一步收紧。
 
 ## 1.1.24 — 2026-11-06（Blue Zinc 整改候选）
 

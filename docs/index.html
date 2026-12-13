@@ -74,28 +74,38 @@
         </div>
 
         <div class="stage-wrap">
-          <figure class="stage-frame" style="margin: 0 auto;">
+          <figure class="stage-frame stage-video" style="margin: 0 auto;">
             <div class="stage-bar">
               <div class="stage-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
               <div class="stage-caption">
-                <span data-i18n="en">How Web Video Downloader Flow works locally in Chrome</span>
-                <span data-i18n="zh">Web Video Downloader Flow 浏览器本地处理流程演示</span>
+                <span data-i18n="en">20-second walkthrough · Save web videos as MP4</span>
+                <span data-i18n="zh">20 秒实操演示（英文版）· 本地直出标准 MP4</span>
               </div>
-              <div style="width: 44px;" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="stage-sound-btn"
+                id="demoSoundBtn"
+                aria-pressed="false">
+                <span data-i18n="en">Sound off</span>
+                <span data-i18n="zh">开启声音</span>
+              </button>
             </div>
-            <div class="stage-media">
-              <img
-                id="flowGif"
-                src="assets/feature-flow-en.gif"
-                data-src-en="assets/feature-flow-en.gif"
-                data-src-zh="assets/feature-flow-zh.gif"
-                data-alt-en="Animated diagram showing HLS, DASH, split tracks, captions, and photos processed inside Chrome into MP4 video, M4A audio, and SRT subtitles without a companion app."
-                data-alt-zh="动态流程图：展示 HLS、DASH、分离音视频、字幕与原图在 Chrome 本地引擎处理后，直接输出标准 MP4、M4A 音频及免费不限量的字幕与原图包，无需桌面伴侣程序。"
-                alt="Animated diagram showing HLS, DASH, split tracks, captions, and photos processed inside Chrome into MP4 video, M4A audio, and SRT subtitles without a companion app."
-                width="960"
-                height="520">
+            <div class="stage-media stage-media-video">
+              <video
+                id="heroDemoVideo"
+                controls
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/flow-demo-poster.jpg"
+                width="1920"
+                height="1080">
+                <source src="assets/flow-demo-en.mp4" type="video/mp4">
+              </video>
             </div>
           </figure>
         </div>
@@ -127,8 +137,8 @@
               </p>
               <ul class="feature-points">
                 <li>
-                  <span data-i18n="en">Lossless H.264 / HEVC + AAC output ready for macOS, iPhone, and video editors</span>
-                  <span data-i18n="zh">H.264 / HEVC + AAC 原画无损直出，Mac、手机与剪辑软件直接打开</span>
+                  <span data-i18n="en">Lossless H.264 / HEVC + AAC output with Edit List A/V sync preservation for macOS, iPhone, and video editors</span>
+                  <span data-i18n="zh">H.264 / HEVC + AAC 原画无损直出并保留音画起始偏移（Edit List），Mac、手机与剪辑软件直接打开且音画同步</span>
                 </li>
                 <li>
                   <span data-i18n="en">Automatic MKV fallback when a stream uses VP9, AV1, or Opus</span>
@@ -192,8 +202,8 @@
                   <span data-i18n="zh">从 HLS、DASH、自适应流或直链 MP4 中一键提取标准 M4A 音频</span>
                 </li>
                 <li>
-                  <span data-i18n="en">Detects HTML5, HLS, and DASH subtitles and saves them as SRT or VTT for free</span>
-                  <span data-i18n="zh">自动识别 HTML5、HLS 与 DASH 字幕轨道，免费导出为 SRT 或 VTT</span>
+                  <span data-i18n="en">Detects HTML5, segmented HLS, and DASH subtitles with timeline-accurate SRT / VTT export and error-page protection</span>
+                  <span data-i18n="zh">自动识别 HTML5、分段 HLS（含跨段与时间轴校正）与 DASH 字幕轨道，拦截错误页并免费导出 SRT 或 VTT</span>
                 </li>
                 <li>
                   <span data-i18n="en">Save single original photos on hover or pack an entire post into one named ZIP</span>
@@ -244,8 +254,8 @@
                   <span data-i18n="zh">中途取消的任务绝不消耗免费视频次数</span>
                 </li>
                 <li>
-                  <span data-i18n="en">Full Light, Dark, and System themes with Chinese and English interface</span>
-                  <span data-i18n="zh">内置浅色、深色与跟随系统主题，中英文界面随时切换</span>
+                  <span data-i18n="en">Exact saved filename display with “Show in folder”, actionable error guidance, and Light / Dark / System themes</span>
+                  <span data-i18n="zh">精准显示实际保存文件名与“在文件夹中显示”、错误下一步指引，以及浅色 / 深色 / 跟随系统主题</span>
                 </li>
               </ul>
             </div>
@@ -275,6 +285,34 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="pipeline-block">
+          <figure class="stage-frame" style="margin: 0 auto;">
+            <div class="stage-bar">
+              <div class="stage-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="stage-caption">
+                <span data-i18n="en">Under the hood · 100% local in-browser processing pipeline</span>
+                <span data-i18n="zh">本地引擎原理 · 全部流程在 Chrome 浏览器内完成</span>
+              </div>
+              <div style="width: 44px;" aria-hidden="true"></div>
+            </div>
+            <div class="stage-media">
+              <img
+                id="flowGif"
+                src="assets/feature-flow-en.gif"
+                data-src-en="assets/feature-flow-en.gif"
+                data-src-zh="assets/feature-flow-zh.gif"
+                data-alt-en="Animated diagram showing HLS, DASH, split tracks, captions, and photos processed inside Chrome into MP4 video, M4A audio, and SRT subtitles without a companion app."
+                data-alt-zh="动态流程图：展示 HLS、DASH、分离音视频、字幕与原图在 Chrome 本地引擎处理后，直接输出标准 MP4、M4A 音频及免费不限量的字幕与原图包，无需桌面伴侣程序。"
+                alt="Animated diagram showing HLS, DASH, split tracks, captions, and photos processed inside Chrome into MP4 video, M4A audio, and SRT subtitles without a companion app."
+                width="960"
+                height="520"
+                loading="lazy">
+            </div>
+          </figure>
         </div>
       </div>
     </section>

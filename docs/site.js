@@ -61,6 +61,30 @@
     header.classList.toggle('scrolled', window.scrollY > 12);
   }
 
+  var demoVideo = document.getElementById('heroDemoVideo');
+  var demoSoundBtn = document.getElementById('demoSoundBtn');
+  function syncSoundButton() {
+    if (!demoVideo || !demoSoundBtn) return;
+    var soundOn = !demoVideo.muted && demoVideo.volume > 0;
+    demoSoundBtn.setAttribute('aria-pressed', String(soundOn));
+    var enSpan = demoSoundBtn.querySelector('[data-i18n="en"]');
+    var zhSpan = demoSoundBtn.querySelector('[data-i18n="zh"]');
+    if (enSpan) enSpan.textContent = soundOn ? 'Sound on' : 'Sound off';
+    if (zhSpan) zhSpan.textContent = soundOn ? '声音已开' : '开启声音';
+  }
+  if (demoVideo && demoSoundBtn) {
+    demoSoundBtn.addEventListener('click', function () {
+      demoVideo.muted = !demoVideo.muted;
+      if (!demoVideo.muted && demoVideo.volume === 0) demoVideo.volume = 0.8;
+      if (demoVideo.paused) {
+        demoVideo.play().catch(function () {});
+      }
+      syncSoundButton();
+    });
+    demoVideo.addEventListener('volumechange', syncSoundButton);
+    syncSoundButton();
+  }
+
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   updateHeaderScroll();
   applyLang(detectInitialLang(), false);
