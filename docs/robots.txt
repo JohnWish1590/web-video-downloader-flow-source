@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johnwish1590.github.io/web-video-downloader-flow-source/sitemap.xml
