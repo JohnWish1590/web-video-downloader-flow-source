@@ -3,341 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pricing &amp; Lifetime Upgrade: Web Video Downloader Flow</title>
-  <meta name="description" content="Start free with 5 video downloads per hour plus unlimited subtitles and photos. Upgrade once inside Chrome extension Settings for $6.99 lifetime access on up to 3 devices.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
+  <title>Pricing and lifetime updates | Web Video Downloader Flow</title>
+  <meta name="description" content="Try Flow on a video you want to keep. All supported sites are available for free. Upgrade if you need to save more videos without waiting. US$6.99 once · No subscription · Free updates for life">
+  <link rel="canonical" href="https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html">
+  <link rel="alternate" hreflang="en" href="https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html?lang=ko">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pricing and lifetime updates | Web Video Downloader Flow">
+  <meta property="og:description" content="Try Flow on a video you want to keep. All supported sites are available for free. Upgrade if you need to save more videos without waiting. US$6.99 once · No subscription · Free updates for life">
+  <meta property="og:url" content="https://johnwish1590.github.io/web-video-downloader-flow-source/pricing.html">
+  <link rel="stylesheet" href="site.css?v=1.3.1">
+  <link rel="stylesheet" href="sales.css?v=1.3.1">
+  
 </head>
 <body
-  data-title-en="Pricing &amp; Lifetime Upgrade: Web Video Downloader Flow"
-  data-title-zh="价格与终身版升级：Web Video Downloader Flow">
-
+  data-title-en="Pricing and lifetime updates | Web Video Downloader Flow"
+  data-title-ja="料金と永久無料アップデート | Web Video Downloader Flow"
+  data-title-ko="요금과 평생 무료 업데이트 | Web Video Downloader Flow"
+  data-title-zh-cn="价格与 $6.99 永久买断升级 — Web Video Downloader Flow"
+  data-title-zh-tw="價格與 $6.99 終身買斷升級 — Web Video Downloader Flow">
   <header class="site-header" id="siteHeader">
     <div class="container nav-row">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M4 7L8.5 18L12 10.5L15.5 18L20 7" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
+        <img src="assets/logo.svg" width="30" height="30" alt="Web Video Downloader Flow" style="border-radius:8px">
         <span class="brand-text-full">Web Video Downloader Flow</span>
       </a>
-
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="index.html">
-            <span data-i18n="en">Product</span>
-            <span data-i18n="zh">产品介绍</span>
-          </a>
-          <a href="pricing.html" aria-current="page">
-            <span data-i18n="en">Pricing</span>
-            <span data-i18n="zh">价格与升级</span>
-          </a>
-          <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source" target="_blank" rel="noopener">
-            <span data-i18n="en">Source</span>
-            <span data-i18n="zh">公开源码</span>
-          </a>
+          <a href="index.html"><span data-i18n="en">Product</span><span data-i18n="ja">製品紹介</span><span data-i18n="ko">제품 소개</span><span data-i18n="zh-CN">产品介绍</span><span data-i18n="zh-TW">產品介紹</span></a>
+          <a href="pricing.html" aria-current="page"><span data-i18n="en">Pricing</span><span data-i18n="ja">料金・購入</span><span data-i18n="ko">가격 안내</span><span data-i18n="zh-CN">价格与升级</span><span data-i18n="zh-TW">價格與升級</span></a>
+          <a href="index.html#guides" data-guides><span data-i18n="en">Guides</span><span data-i18n="ja">ガイド</span><span data-i18n="ko">가이드</span><span data-i18n="zh-CN">指南与对比</span><span data-i18n="zh-TW">指南與比較</span></a>
+          <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source" target="_blank" rel="noopener"><span data-i18n="en">Source</span><span data-i18n="ja">公開ソース</span><span data-i18n="ko">오픈 소스</span><span data-i18n="zh-CN">公开源码</span><span data-i18n="zh-TW">公開原始碼</span></a>
         </nav>
-
-        <div class="lang-switch" role="radiogroup" aria-label="Language">
-          <input type="radio" name="site-lang" id="langEn" value="en" checked>
-          <label for="langEn">EN</label>
-          <input type="radio" name="site-lang" id="langZh" value="zh">
-          <label for="langZh">中文</label>
-        </div>
+        <select id="siteLangSelect" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
       </div>
     </div>
   </header>
-
   <main>
-    <!-- Opening Sales Hero + Side-by-Side Plans -->
-    <section class="hero-canvas">
-      <div class="container">
-        <div class="hero-head">
-          <h1>
-            <span data-i18n="en">Pay once, keep it on three devices.</span>
-            <span data-i18n="zh">一次买断，三台设备永久畅用。</span>
-          </h1>
-          <p class="hero-sub">
-            <span data-i18n="en">Start free with 5 videos per hour and unlimited photos or subtitles. Install the extension first, then upgrade inside Settings anytime with zero subscription.</span>
-            <span data-i18n="zh">免注册即可每小时免费下载 5 个视频，原图与字幕永久不限量。先免费安装扩展试用，满意后再在扩展设置页内一次性买断。</span>
-          </p>
-          <div class="hero-action">
-            <a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc" target="_blank" rel="noopener">
-              <span data-i18n="en">Install free on Chrome to get started</span>
-              <span data-i18n="zh">先免费安装 Chrome 扩展</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="plan-grid" style="margin-top: 48px;">
-          <div class="plan-col">
-            <h3>
-              <span data-i18n="en">Free</span>
-              <span data-i18n="zh">免费版</span>
-            </h3>
-            <div class="plan-price num">$0</div>
-            <div class="plan-term">
-              <span data-i18n="en">Free forever · No account needed</span>
-              <span data-i18n="zh">永久免费使用 · 无需注册登录</span>
-            </div>
-            <ul class="plan-list">
-              <li>
-                <span data-i18n="en"><strong>5 completed videos every hour</strong> with automatic 60-minute reset</span>
-                <span data-i18n="zh"><strong>每小时可完成 5 次视频下载</strong>，60 分钟自动重置</span>
-              </li>
-              <li>
-                <span data-i18n="en"><strong>Unlimited</strong> SRT / VTT subtitles and original social photo ZIPs</span>
-                <span data-i18n="zh"><strong>不限次数</strong>下载 SRT / VTT 字幕与社交帖子原图 ZIP</span>
-              </li>
-              <li>
-                <span data-i18n="en">Full 1080p / 4K native MP4 and lossless M4A audio extraction</span>
-                <span data-i18n="zh">完整支持 1080p / 4K 标准 MP4 与无损 M4A 音频提取</span>
-              </li>
-              <li>
-                <span data-i18n="en">4x concurrent HLS prefetch, pause/resume queue, and no watermarks</span>
-                <span data-i18n="zh">支持 4 路并发 HLS 预取、暂停续传队列，绝无水印</span>
-              </li>
-              <li>
-                <span data-i18n="en">Cancelled or failed downloads never consume quota</span>
-                <span data-i18n="zh">取消或失败的任务不扣除免费额度</span>
-              </li>
-            </ul>
-            <div class="plan-foot">
-              <span data-i18n="en">Best for occasional video saving and unlimited photo or subtitle workflows.</span>
-              <span data-i18n="zh">适合日常轻量视频保存，以及高频下载原图与字幕的用户。</span>
-            </div>
-          </div>
-
-          <div class="plan-col featured">
-            <h3>
-              <span data-i18n="en">Lifetime License</span>
-              <span data-i18n="zh">终身授权版</span>
-            </h3>
-            <div class="plan-price num">
-              <span data-i18n="en">$6.99</span>
-              <span data-i18n="zh">¥28 / $6.99</span>
-            </div>
-            <div class="plan-term">
-              <span data-i18n="en">One-time payment via Stripe · No recurring billing</span>
-              <span data-i18n="zh">中文界面微信 ¥28 / 英文界面 Stripe $6.99 · 一次付费无续费</span>
-            </div>
-            <ul class="plan-list">
-              <li>
-                <span data-i18n="en"><strong>Everything in Free</strong>, with zero hourly video cooldown permanently</span>
-                <span data-i18n="zh"><strong>包含免费版全部功能</strong>，永久取消每小时视频下载等待</span>
-              </li>
-              <li>
-                <span data-i18n="en">Activate on <strong>up to 3 devices</strong> (macOS, Windows, Linux)</span>
-                <span data-i18n="zh">一份注册码可同时激活<strong>最多 3 台设备</strong>（跨系统通用）</span>
-              </li>
-              <li>
-                <span data-i18n="en"><strong>One-click device deactivation</strong> inside Settings when replacing a computer</span>
-                <span data-i18n="zh">更换电脑时可在设置页<strong>一键解绑旧设备</strong>，释放名额</span>
-              </li>
-              <li>
-                <span data-i18n="en">Reinstalling the extension on the same computer reactivates cleanly</span>
-                <span data-i18n="zh">同一台电脑重装扩展后可直接重新激活，不重复占名额</span>
-              </li>
-              <li>
-                <span data-i18n="en"><strong>Self-service key recovery</strong> with your Stripe receipt email and order ID</span>
-                <span data-i18n="zh">遗失注册码可凭 Stripe 收据邮箱与订单号<strong>自助找回</strong></span>
-              </li>
-            </ul>
-            <div class="plan-foot">
-              <span data-i18n="en">Upgrade directly inside extension Settings after installing free from Chrome Web Store so your license binds smoothly to your device.</span>
-              <span data-i18n="zh">请在 Chrome 商店免费安装扩展后，直接打开扩展内的“设置与注册”页完成升级，确保注册码激活与设备绑定稳妥无误。</span>
-            </div>
-          </div>
-        </div>
+  <div class="local cost" data-i18n="en" lang="en">
+    <section class="lead"><div class="container price-top">
+      <h1>Pay once. Get free updates for life.</h1><p class="promise">US$6.99 once · No subscription · Free updates for life</p>
+      <div class="offer-compare">
+        <div><h2>Free</h2><b>$0</b><p>Save up to five videos, then wait one hour. Original photos and subtitles stay unlimited.</p><a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc?hl=en" rel="noopener" target="_blank">Add to Chrome for free</a></div>
+        <div><h2>Lifetime license</h2><b>US$6.99</b><p>Skip the wait between video downloads. Use the same license on up to three devices.</p><p class="renew">No automatic renewals. All future Flow updates are included at no extra charge.</p><a href="#upgrade-en">How to upgrade ↓</a></div>
       </div>
-    </section>
-
-    <!-- Genuine 3-Step Activation Flow -->
-    <section class="band band-white">
-      <div class="container">
-        <h2>
-          <span data-i18n="en">Upgrade in three calm steps</span>
-          <span data-i18n="zh">三步完成安装与升级，不丢设备绑定</span>
-        </h2>
-        <p class="band-lead">
-          <span data-i18n="en">Try the real extension on your favorite websites before paying a single cent.</span>
-          <span data-i18n="zh">先在常用网站上亲身体验免费额度，确认符合预期再于扩展内完成买断。</span>
-        </p>
-
-        <ol class="steps-list">
-          <li>
-            <span class="step-num">01</span>
-            <h3>
-              <span data-i18n="en">Install free from Chrome Web Store</span>
-              <span data-i18n="zh">从 Chrome 应用商店免费安装</span>
-            </h3>
-            <p>
-              <span data-i18n="en">Add the 1.1 MB extension in one click and immediately use your 5 free video downloads per hour plus unlimited subtitles and photos.</span>
-              <span data-i18n="zh">一键安装仅 1.1 MB 的扩展，无需登录即可立即体验每小时 5 次免费视频下载与不限量原图、字幕功能。</span>
-            </p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <h3>
-              <span data-i18n="en">Open Settings inside the extension</span>
-              <span data-i18n="zh">在扩展弹窗中打开“设置与注册”</span>
-            </h3>
-            <p>
-              <span data-i18n="en">Click the Settings gear in the popup header. Choose Stripe ($6.99 one-time) in English mode or WeChat (¥28) in Chinese mode.</span>
-              <span data-i18n="zh">点击弹窗右上角的设置图标，英文界面直接走 Stripe（$6.99 一次性买断），中文界面支持微信支付（¥28）。</span>
-            </p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <h3>
-              <span data-i18n="en">Activate instantly on up to 3 devices</span>
-              <span data-i18n="zh">输入注册码，最多 3 台设备即刻生效</span>
-            </h3>
-            <p>
-              <span data-i18n="en">Paste your license key once in Settings to remove cooldown permanently. Deactivate old devices or recover your key anytime right from the same page.</span>
-              <span data-i18n="zh">在设置页填入注册码即可永久取消冷却等待；后续换电脑解绑或凭订单自助找回，全部在同一页面完成。</span>
-            </p>
-          </li>
-        </ol>
+    </div></section>
+    <div class="container instructions" id="upgrade-en">
+      <h2>How to upgrade</h2><ol><li>Install the extension from the Chrome Web Store and try it on your site.</li><li>In Flow, open Settings & License. Choose the one-time upgrade and pay through Stripe.</li><li>Enter the key shown after payment. Keep your receipt to recover the key or move to a new computer.</li></ol><h3>Will a license let me save more kinds of videos?</h3><p>Both plans support the same sites and formats. Try the free version on your video first. Save only material you have permission to download. Live broadcasts, protected streams and YouTube downloads aren’t supported.</p>
+      <a class="help" href="mailto:johnwish1590@gmail.com">JohnWish Studio · johnwish1590@gmail.com</a>
+    </div>
+  </div>
+  <div class="local cost" data-i18n="ja" lang="ja">
+    <section class="lead"><div class="container price-top">
+      <h1>買い切りで、ずっと使える。</h1><p class="promise">6.99米ドルの買い切り。月額料金なし。アップデートは永久無料。</p>
+      <div class="offer-compare">
+        <div><h2>無料版</h2><b>$0</b><p>動画を5本保存すると、次の保存まで1時間の待ち時間があります。原寸画像と字幕は回数制限なし。</p><a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc?hl=ja" rel="noopener" target="_blank">Chrome に追加（無料）</a></div>
+        <div><h2>買い切り版</h2><b>6.99米ドル</b><p>動画の保存に待ち時間はありません。1つのライセンスで3台まで使えます。</p><p class="renew">自動更新による請求はありません。今後のアップデートもずっと無料です。</p><a href="#upgrade-ja">購入から利用開始まで ↓</a></div>
       </div>
-    </section>
-
-    <!-- Visual Proof: Embedded Feature Pipeline GIF -->
-    <section class="band">
-      <div class="container">
-        <h2>
-          <span data-i18n="en">Everything included in one lightweight extension</span>
-          <span data-i18n="zh">一个轻量扩展内置的完整能力</span>
-        </h2>
-        <p class="band-lead">
-          <span data-i18n="en">No desktop companion installer, no background helper service, and no hidden subscription tiers.</span>
-          <span data-i18n="zh">无需额外桌面伴侣程序，无常驻后台进程，也没有隐藏的按月扣费套路。</span>
-        </p>
-
-        <div class="stage-wrap" style="margin-top: 32px;">
-          <figure class="stage-frame" style="margin: 0 auto;">
-            <div class="stage-bar">
-              <div class="stage-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="stage-caption">
-                <span data-i18n="en">In-browser pipeline: MP4 video, M4A audio, subtitles &amp; original photos</span>
-                <span data-i18n="zh">纯浏览器本地引擎：标准 MP4、M4A 音频、字幕与原图一览</span>
-              </div>
-              <div style="width: 44px;" aria-hidden="true"></div>
-            </div>
-            <div class="stage-media">
-              <img
-                id="flowGif"
-                src="assets/feature-flow-en.gif"
-                data-src-en="assets/feature-flow-en.gif"
-                data-src-zh="assets/feature-flow-zh.gif"
-                data-alt-en="Animated pipeline showing HLS, DASH, split tracks, captions, and photos converted locally inside Chrome into MP4, M4A, and SRT/ZIP files."
-                data-alt-zh="动态流程图：展示网页视频、音轨、字幕与原图在 Chrome 本地封装为标准 MP4、M4A 与字幕原图包的全流程。"
-                alt="Animated pipeline showing HLS, DASH, split tracks, captions, and photos converted locally inside Chrome into MP4, M4A, and SRT/ZIP files."
-                width="960"
-                height="520">
-            </div>
-          </figure>
-        </div>
+    </div></section>
+    <div class="container instructions" id="upgrade-ja">
+      <h2>購入から利用開始まで</h2><ol><li>Chrome ウェブストアから無料で追加し、保存したいページで動作を確認します。</li><li>Flowの「設定・ライセンス」から買い切り版を選び、Stripeで支払います。</li><li>決済完了画面に表示されるキーを入力します。パソコンを替えるときは、旧端末でライセンスを解除できます。</li></ol><h3>有料版にすると、保存できるサイトは増えますか？</h3><p>対応サイトと画質は無料版と同じです。購入前に、お使いのサイトでお試しください。 権利者の許可があるコンテンツのみ保存してください。YouTube、ライブ配信、保護された動画は対象外です。</p>
+      <a class="help" href="mailto:johnwish1590@gmail.com">JohnWish Studio · johnwish1590@gmail.com</a>
+    </div>
+  </div>
+  <div class="local cost" data-i18n="ko" lang="ko">
+    <section class="lead"><div class="container price-top">
+      <h1>한 번 결제하면 업데이트는 평생 무료</h1><p class="promise">US$6.99 한 번 결제 · 구독료 없음 · 평생 무료 업데이트</p>
+      <div class="offer-compare">
+        <div><h2>무료</h2><b>$0</b><p>동영상 5개를 저장하면 1시간 뒤에 다시 받을 수 있어요. 원본 사진과 자막은 횟수 제한이 없어요.</p><a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc?hl=ko" rel="noopener" target="_blank">Chrome에 무료로 추가</a></div>
+        <div><h2>평생 이용권</h2><b>US$6.99</b><p>기다리지 않고 영상을 계속 저장할 수 있어요. 기기 최대 3대에서 이용할 수 있습니다.</p><p class="renew">자동 결제나 월 구독료가 없어요. 앞으로 나오는 업데이트도 평생 무료입니다.</p><a href="#upgrade-ko">평생 이용권 등록 방법 ↓</a></div>
       </div>
-    </section>
-
-    <!-- Buyer Reassurance & License FAQ -->
-    <section class="band band-white">
-      <div class="container-narrow">
-        <h2>
-          <span data-i18n="en">License and billing questions</span>
-          <span data-i18n="zh">关于买断授权与常见顾虑</span>
-        </h2>
-
-        <div class="faq-list">
-          <details open>
-            <summary>
-              <span data-i18n="en">Is $6.99 truly a one-time payment?</span>
-              <span data-i18n="zh">¥28 / $6.99 真的是一次性买断吗，以后会续费吗？</span>
-            </summary>
-            <p>
-              <span data-i18n="en">Yes. There is no subscription, no auto-renewal, and no hidden monthly charge. You pay once and keep lifetime cooldown-free access on up to 3 devices.</span>
-              <span data-i18n="zh">是的。没有订阅制、没有自动续费、也没有隐藏月费。一次支付即可在最多 3 台设备上永久取消视频冷却限制。</span>
-            </p>
-          </details>
-
-          <details>
-            <summary>
-              <span data-i18n="en">What happens if I reinstall Chrome or switch to a new laptop?</span>
-              <span data-i18n="zh">重装浏览器或更换新电脑怎么办？</span>
-            </summary>
-            <p>
-              <span data-i18n="en">Reinstalling on the same device reactivates with your existing key. When moving to a new computer, click "Deactivate this device" in extension Settings to free up a slot immediately.</span>
-              <span data-i18n="zh">同一台电脑重装扩展后可直接用原注册码重新激活；换新电脑时，在旧设备扩展设置页点一下“解绑当前设备”即可立即释放一个设备名额。</span>
-            </p>
-          </details>
-
-          <details>
-            <summary>
-              <span data-i18n="en">What if I lose my license key later?</span>
-              <span data-i18n="zh">以后忘了保存注册码还能找回吗？</span>
-            </summary>
-            <p>
-              <span data-i18n="en">For Stripe orders, open "Recover license key" inside extension Settings and enter your Stripe receipt email plus order ID (cs_...) to retrieve your key automatically. You can also reach support at cheung.cn@gmail.com.</span>
-              <span data-i18n="zh">Stripe 订单可在扩展设置页展开“找回已购注册码”，输入收据邮箱和订单号（cs_...）自助取回；微信订单或特殊情况可随时发邮件至 cheung.cn@gmail.com 协助处理。</span>
-            </p>
-          </details>
-
-          <details>
-            <summary>
-              <span data-i18n="en">Does upgrading unlock YouTube or DRM-protected sites?</span>
-              <span data-i18n="zh">付费升级后会解锁 YouTube 或加密付费视频吗？</span>
-            </summary>
-            <p>
-              <span data-i18n="en">No. Upgrading only removes the hourly video cooldown on supported sites. YouTube, TikTok, Douyin, DRM-encrypted videos, and paywalls remain unsupported in both Free and Lifetime versions.</span>
-              <span data-i18n="zh">不会。免费版与终身版的功能范围完全一致，升级只取消每小时视频下载的冷却等待。YouTube、TikTok、抖音、DRM 加密及付费墙内容在两个版本中均不支持，请先免费试用确认所需站点可用再升级。</span>
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-cta">
-      <div class="container">
-        <h2>
-          <span data-i18n="en">Try it free first, upgrade only if you love it</span>
-          <span data-i18n="zh">先免费体验，好用再升级</span>
-        </h2>
-        <p class="band-lead">
-          <span data-i18n="en">Install from Chrome Web Store now and unlock Lifetime directly inside extension Settings whenever you are ready.</span>
-          <span data-i18n="zh">立即前往 Chrome 商店免费安装，需要取消冷却时随时在扩展设置页完成升级。</span>
-        </p>
+    </div></section>
+    <div class="container instructions" id="upgrade-ko">
+      <h2>평생 이용권 등록 방법</h2><ol><li>Chrome 웹 스토어에서 무료로 설치하고 원하는 영상이 저장되는지 먼저 확인하세요.</li><li>Flow의 ‘설정 및 라이선스’에서 평생 이용권을 선택하고 Stripe로 한 번만 결제하세요.</li><li>결제 완료 화면의 라이선스 키를 입력하세요. PC를 바꿀 때는 기존 기기에서 등록을 해제할 수 있어요.</li></ol><h3>결제하면 저장할 수 있는 사이트가 늘어나나요?</h3><p>지원 사이트와 화질은 무료 버전과 같아요. 결제하기 전에 원하는 동영상으로 먼저 확인하세요. 저장 권한이 있는 콘텐츠만 이용하세요. YouTube, 실시간 방송, 보호된 영상은 지원하지 않아요.</p>
+      <a class="help" href="mailto:johnwish1590@gmail.com">JohnWish Studio · johnwish1590@gmail.com</a>
+    </div>
+  </div>
+  <div class="existing-zh">
+    
+  <section class="hero-canvas">
+    <div class="container">
+      <div class="hero-head">
+        <h1><span data-i18n="zh-CN">一次买断，三台设备永久畅用。</span><span data-i18n="zh-TW">一次買斷，三台裝置永久暢用。</span></h1>
+        <p class="hero-sub"><span data-i18n="zh-CN">免账号即可每小时免费下载 5 个视频，原图与字幕永久不限量。先免费安装 Chrome 扩展试用，满意后再在设置页内通过 Stripe 一次性买断，无任何订阅。 · 一次付费，无需订阅，终身免费更新。</span><span data-i18n="zh-TW">免帳號即可每小時免費下載 5 部影片，原圖與字幕永久不限量。先免費安裝 Chrome 擴充功能試用，滿意後再於設定頁透過 Stripe 一次性買斷，零訂閱制。 · 一次付費，無須訂閱，終身免費更新。</span></p>
         <div class="hero-action">
-          <a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc" target="_blank" rel="noopener">
-            <span data-i18n="en">Install free on Chrome</span>
-            <span data-i18n="zh">免费安装 Chrome 扩展</span>
-          </a>
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc" target="_blank" rel="noopener"><span data-i18n="zh-CN">先免费安装 Chrome 扩展</span><span data-i18n="zh-TW">先免費安裝 Chrome 擴充功能</span></a>
         </div>
       </div>
-    </section>
-  </main>
 
+      <div class="plan-grid" style="margin-top:48px">
+        <div class="plan-col">
+          <h3><span data-i18n="zh-CN">永久免费版</span><span data-i18n="zh-TW">永久免費版</span></h3>
+          <div class="plan-price num">$0</div>
+          <div class="plan-term"><span data-i18n="zh-CN">免账号 · 无水印 · 全画质</span><span data-i18n="zh-TW">免帳號 · 無浮水印 · 全畫質</span></div>
+          <ul class="plan-list">
+            <li><span data-i18n="zh-CN"><strong>每小时 5 次视频下载</strong>（1 小时自动重置，取消不扣次数）</span><span data-i18n="zh-TW"><strong>每小時 5 次影片下載</strong>（1 小時自動重置，取消不扣次數）</span></li>
+            <li><span data-i18n="zh-CN"><strong>永久不限量</strong>下载 SRT / VTT 字幕与社交原图 ZIP</span><span data-i18n="zh-TW"><strong>永久不限量</strong>下載 SRT / VTT 字幕與社群原圖 ZIP</span></li>
+            <li><span data-i18n="zh-CN">完整开放 1080p / 4K 标准 MP4 与无损 M4A 音频提取</span><span data-i18n="zh-TW">完整開放 1080p / 4K 標準 MP4 與無損 M4A 音訊擷取</span></li>
+          </ul>
+        </div>
+        <div class="plan-col featured">
+          <h3><span data-i18n="zh-CN">永久买断版</span><span data-i18n="zh-TW">終身買斷版</span></h3>
+          <div class="plan-price num">$6.99</div>
+          <div class="plan-term"><span data-i18n="zh-CN">Stripe 一次性付款 · 无订阅 · 支持最多 3 台设备</span><span data-i18n="zh-TW">Stripe 一次性付款 · 無訂閱 · 支援最多 3 台裝置</span></div>
+          <ul class="plan-list">
+            <li><span data-i18n="zh-CN"><strong>永久移除</strong>每小时视频下载冷却等待</span><span data-i18n="zh-TW"><strong>永久移除</strong>每小時影片下載冷卻等待</span></li>
+            <li><span data-i18n="zh-CN">支持<strong>最多 3 台设备</strong>，换电脑可在设置页一键解绑</span><span data-i18n="zh-TW">支援<strong>最多 3 台裝置</strong>，換電腦可在設定頁一鍵解綁</span></li>
+            <li><span data-i18n="zh-CN">付款后页面与邮件即时交付注册码，支持同设备重装恢复与 Stripe 自助找回</span><span data-i18n="zh-TW">付款後頁面與信箱即時交付啟用碼，支援同裝置重裝復原與 Stripe 自助找回</span></li>
+          </ul>
+          <div class="plan-foot"><span data-i18n="zh-CN">请先从 Chrome 商店免费安装扩展，再直接打开扩展设置页完成升级，确保设备绑定稳妥不丢失。</span><span data-i18n="zh-TW">請先從 Chrome 商店免費安裝擴充功能，再直接於設定頁完成升級，確保裝置綁定穩妥無誤。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white">
+    <div class="container-narrow">
+      <h2><span data-i18n="zh-CN">关于买断授权的常见问题</span><span data-i18n="zh-TW">關於買斷授權的常見問題</span></h2>
+      <div class="faq-list">
+        <details open>
+          <summary><span data-i18n="zh-CN">$6.99 真的是一次性买断，没有任何续费吗？</span><span data-i18n="zh-TW">$6.99 真的是一次性買斷，沒有任何續費嗎？</span></summary>
+          <p><span data-i18n="zh-CN">是的。没有订阅、没有自动续费，一次通过 Stripe 支付即可在最多 3 台设备上永久取消视频冷却。</span><span data-i18n="zh-TW">是的。沒有訂閱、沒有自動續費，一次透過 Stripe 付款即可在最多 3 台裝置上永久取消影片冷卻。</span></p>
+        </details>
+        <details>
+          <summary><span data-i18n="zh-CN">如果换电脑或遗失注册码怎么办？</span><span data-i18n="zh-TW">如果換電腦或遺失啟用碼怎麼辦？</span></summary>
+          <p><span data-i18n="zh-CN">同一电脑重装可直接重新激活；换机时在旧设备设置页点击「解绑当前设备」即可释放名额。忘存注册码可凭 Stripe 收据邮箱与订单号在设置页自助找回，或联系 johnwish1590@gmail.com。</span><span data-i18n="zh-TW">同一電腦重裝可直接重新啟用；換機時在舊裝置設定頁點擊「解除綁定此裝置」即可釋放名額。忘存啟用碼可憑 Stripe 收據信箱與訂單編號於設定頁自助找回，或聯繫 johnwish1590@gmail.com。</span></p>
+        </details>
+        <details>
+          <summary><span data-i18n="zh-CN">升级终身版会解锁 YouTube 或 DRM 加密视频吗？</span><span data-i18n="zh-TW">升級終身版會解鎖 YouTube 或 DRM 加密影片嗎？</span></summary>
+          <p><span data-i18n="zh-CN">不会。免费版与永久版功能范围完全一致，升级只移除每小时视频冷却。YouTube、TikTok、抖音、DRM 与付费墙均不支持，请先免费实测满意后再升级。</span><span data-i18n="zh-TW">不會。免費版與終身版功能範圍完全一致，升級僅移除每小時影片冷卻。YouTube、TikTok、抖音、DRM 與付費牆均不支援，請先免費實測滿意後再升級。</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>
-        <span data-i18n="en">© 2026 Web Video Downloader Flow. Independent tool, not affiliated with any video hosting or social media platform.</span>
-        <span data-i18n="zh">© 2026 Web Video Downloader Flow。独立浏览器工具，与任何视频网站或社交媒体平台均无关联。</span>
-      </span>
+      <span><span data-i18n="en">© 2026 JohnWish Studio · Web Video Downloader Flow. Independent tool, not affiliated with any video hosting platform.</span><span data-i18n="ja">© 2026 JohnWish Studio · Web Video Downloader Flow. 独立したブラウザ拡張機能であり、各動画配信サービスとは無関係です。</span><span data-i18n="ko">© 2026 JohnWish Studio · Web Video Downloader Flow. 독립 브라우저 도구이며 어떤 동영상 플랫폼과도 제휴하지 않습니다.</span><span data-i18n="zh-CN">© 2026 JohnWish Studio · Web Video Downloader Flow。独立浏览器工具，与任何视频平台均无关联。</span><span data-i18n="zh-TW">© 2026 JohnWish Studio · Web Video Downloader Flow。獨立瀏覽器工具，與任何影音平台皆無關聯。</span></span>
       <div class="footer-links">
-        <a href="index.html"><span data-i18n="en">Product</span><span data-i18n="zh">产品介绍</span></a>
-        <a href="pricing.html"><span data-i18n="en">Pricing</span><span data-i18n="zh">价格与升级</span></a>
-        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/PRIVACY.md" target="_blank" rel="noopener"><span data-i18n="en">Privacy</span><span data-i18n="zh">隐私政策</span></a>
-        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span data-i18n="en">Changelog</span><span data-i18n="zh">更新日志</span></a>
-        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/issues" target="_blank" rel="noopener"><span data-i18n="en">Support</span><span data-i18n="zh">反馈与支持</span></a>
+        <a href="index.html"><span data-i18n="en">Product</span><span data-i18n="ja">製品</span><span data-i18n="ko">제품</span><span data-i18n="zh-CN">产品</span><span data-i18n="zh-TW">產品</span></a>
+        <a href="pricing.html"><span data-i18n="en">Pricing</span><span data-i18n="ja">料金</span><span data-i18n="ko">가격</span><span data-i18n="zh-CN">价格</span><span data-i18n="zh-TW">價格</span></a>
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/PRIVACY.md" target="_blank" rel="noopener"><span data-i18n="en">Privacy</span><span data-i18n="ja">プライバシー</span><span data-i18n="ko">개인정보</span><span data-i18n="zh-CN">隐私政策</span><span data-i18n="zh-TW">隱私權政策</span></a>
+        <a href="https://github.com/JohnWish1590/web-video-downloader-flow-source/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span data-i18n="en">Changelog</span><span data-i18n="ja">更新履歴</span><span data-i18n="ko">변경 로그</span><span data-i18n="zh-CN">更新日志</span><span data-i18n="zh-TW">更新日誌</span></a>
+        <a href="mailto:johnwish1590@gmail.com"><span data-i18n="en">Support</span><span data-i18n="ja">サポート</span><span data-i18n="ko">문의</span><span data-i18n="zh-CN">联系支持</span><span data-i18n="zh-TW">聯絡支援</span></a>
       </div>
     </div>
   </footer>
-
-  <script src="site.js"></script>
+  <script src="site.js?v=1.3.1"></script>
 </body>
 </html>
