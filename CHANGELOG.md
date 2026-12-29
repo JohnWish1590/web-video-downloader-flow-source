@@ -2,6 +2,11 @@
 
 All notable public releases and engineering milestones for **Web Video Downloader Flow**.
 
+## 1.3.8 — 2026-12-29（本地候选 · 八语「请作者喝杯咖啡」悬停气泡与买断引语）
+
+- **Localized “Buy the dev a coffee” hover micro-interaction across all 8 languages**: Hovering or focusing the unlock/upgrade button in the popup and Settings smoothly transitions the padlock icon into a coffee cup icon and reveals a locally idiomatic, zero-layout-shift tooltip pairing the indie-developer coffee invitation with permanent 1-hour wait removal.
+- **Clearer warm lifetime-license copy**: Refreshed cooldown banners, Settings upgrade copy, store descriptions, pricing pages, and the 5th store screenshot across all 8 languages (`en`, `ja`, `ko`, `pt-BR`, `es-419`, `fr`, `zh-CN`, `zh-TW`), keeping the one-time US$6.99 lifetime license rights (up to 3 devices, no subscription, free updates for life) crystal clear.
+
 ## 1.3.7 — 2026-12-29（本地候选 · 系统保存框取消与弹窗细节打磨）
 
 - **Clean Save As cancellation for subtitles and single photos**: Cancelling Chrome's native Save As dialog when exporting standalone subtitles (`download_subtitle`) or saving a single original photo on X/Weibo now resets cleanly as a user cancellation instead of showing a `USER_CANCELED` or photo-download error, and routes Weibo single-photo cancellation to the single-photo toast rather than the batch status area.

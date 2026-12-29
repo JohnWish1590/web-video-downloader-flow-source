@@ -4,7 +4,7 @@
 
 Web Video Downloader Flow is a lightweight desktop Chrome extension that saves compatible HTML5 videos, finite HLS (`.m3u8`), and static DASH (`.mpd`) streams as playable **MP4** files locally inside Chrome — plus optional lossless **M4A** audio extraction, free **SRT / VTT** subtitles, and unlimited original photo / post-ZIP saving — in **8 native interface languages** (English, 日本語, 한국어, Português do Brasil, Español latinoamericano, Français, 简体中文, 繁體中文).
 
-[![Version](https://img.shields.io/badge/version-v1.3.7-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.3.8-2563eb)](CHANGELOG.md)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20Free-15803d)](https://chromewebstore.google.com/detail/web-video-downloader-flow/elmmikiegeapdhmldobofalbmcdiekgc)
 [![Product Page](https://img.shields.io/badge/Product%20Page-8%20Languages-0f172a)](https://johnwish1590.github.io/web-video-downloader-flow-source/)
 
@@ -18,11 +18,12 @@ Web Video Downloader Flow is a lightweight desktop Chrome extension that saves c
 
 ---
 
-## What's New in v1.3.7
+## What's New in v1.3.8
 
-- **Unified, Zero-Friction Chrome Download Settings**: Removed fragile browser folder permission pickers. Videos, original photos, post ZIPs, and subtitles all save reliably through Chrome Downloads — configure **Default quality**, an optional **Download subfolder** (blank by default so files appear straight in Chrome's Downloads folder), or **"Ask where to save each file"** directly above the fold in **Settings**.
+- **Unified, Zero-Friction Chrome Download Settings**: Videos, original photos, post ZIPs, and subtitles all save reliably through Chrome Downloads — configure **Default quality**, an optional **Download subfolder** (blank by default so files appear straight in Chrome's Downloads folder), or **"Ask where to save each file"** directly above the fold in **Settings**.
 - **Clearer Popup, Standalone Subtitle Highlight & Built-In Helper**:
   - Compact top license status strip in **Settings** puts Download Preferences first on screen, and auto-hides upgrade cards once activated.
+  - Warm localized **"Buy the dev a coffee"** hover micro-interaction on the unlock button across all 8 languages, paired with transparent one-time lifetime license terms.
   - Generic webpages display **"Videos on this page"** instead of social-post wording, mark available standalone **SRT / VTT** subtitle buttons as **Free**, add a **"No video found?"** guided helper drawer (with safe page refresh that never clears site cookies), and show a redacted diagnostic preview modal before copying.
 - **8 Native Languages & Free Original-Photo ZIPs**:
   - Full interface, Chrome Web Store metadata, and product website in English, 日本語, 한국어, Português do Brasil (`pt-BR`), Español latinoamericano (`es-419`), Français (`fr`), 简体中文, and 繁體中文.
