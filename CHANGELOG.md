@@ -2,7 +2,63 @@
 
 All notable public releases and engineering milestones for **Web Video Downloader Flow**.
 
-## 1.2.4 — 2026-12-13（源码已公开；商店已提交审核）
+## 1.3.7 — 2026-12-29（本地候选 · 系统保存框取消与弹窗细节打磨）
+
+- **Clean Save As cancellation for subtitles and single photos**: Cancelling Chrome's native Save As dialog when exporting standalone subtitles (`download_subtitle`) or saving a single original photo on X/Weibo now resets cleanly as a user cancellation instead of showing a `USER_CANCELED` or photo-download error, and routes Weibo single-photo cancellation to the single-photo toast rather than the batch status area.
+- **Preserved green "Free" subtitle badge**: Restoring the subtitle button label after a successful download now preserves its HTML markup so the green `Free` badge stays intact.
+- **Consistent restricted-page troubleshooting drawer**: Synchronized `#noVideoReloadBtn` visibility across all `render()` paths and drawer toggles so restricted browser pages (`chrome://`, Chrome Web Store) always hide "Refresh page" even when prior completed tasks remain listed in the session.
+
+## 1.3.6 — 2026-12-29（本地候选 · 极简统一保存体验）
+
+- **Unified Chrome downloads (zero folder-permission failures)**: Replaced the separate X / Weibo File System Access folder pickers with a single, simple saving flow for all videos, audio, subtitles, single original photos, and post ZIPs.
+- **Optional download subfolder**: Defaults to blank (saves directly into Chrome's Downloads folder); optionally set a relative subfolder (for example, `Flow`) to organize all saved files inside Chrome Downloads without ever losing permissions.
+- **Optional “Ask where to save each file” toggle**: Unchecked by default for reliable one-click silent saving; when checked, uses Chrome's native Save As dialog (`saveAs: true`) so users can pick Desktop or any drive directly, with cancelled video saves refunding free allowance automatically.
+
+## 1.3.5 — 2026-12-29（本地候选 · 产品体验与信息结构升级）
+
+- **Settings above the fold**: Moved Download Preferences (default quality and original-photo folders) to the top of Settings under a compact single-row status strip so desktop users can adjust preferences without scrolling. Automatically hides purchase prompts once a lifetime license is active, and keeps offline license errors recoverable without falsely showing an unpaid state.
+- **Clearer popup & troubleshooting**: Fixed generic webpages displaying the social-post heading ("Videos on this page" vs "Main post videos"), added a subtle free badge to standalone subtitle buttons, added a "No video found?" troubleshooting drawer distinguishing "Refresh video list" from "Refresh page" (never clearing cookies), and added a redacted diagnostic preview modal before copying diagnostics.
+- **Unified quota copy & website guide refresh**: Standardized free-tier copy across all 8 languages ("complete 5 video saves, then wait 1 hour; cancelled saves do not count; original photos and available subtitles remain free and unlimited"), clarified that standalone M4A audio shares the standard media allowance, replaced outdated companion-app comparison guides with task-focused tutorials, and completed `hl` + UTM parameters across all 36 site pages and 12 social links.
+
+## 1.3.4 — 2026-12-27（本地候选 · 多语言商店与产品介绍）
+
+- Lead with saving web videos and all the original photos in an X post. Provide separate descriptions, screenshots, and search pages for each market.
+- Add Brazilian Portuguese, Latin American Spanish, and French to the language options. Keep video limits, payments, and download behavior unchanged.
+
+## 1.3.3 — 2026-12-27（本地预览 · Naver Blog 原图、CHZZK 直播及 SOOP 入口调整）
+
+- On desktop Naver Blog, save the current original photo from the article or viewer, or save the article’s photos in order as one ZIP.
+- Hide CHZZK live downloads in the player and extension panel. Keep replay downloads available.
+- Disable download controls and media detection on SOOP, including live and recorded videos.
+
+## 1.3.2 — 2026-12-27（本地预览 · TwitCasting 回放、FC2 正片、Pixiv 原图）
+
+- TwitCasting reads the current recording's playlist from the replay player before playback. Live rooms and unrelated streams do not get replay controls.
+- FC2 Video shows the on-page download menu on the main content player and omits homepage thumbnail previews.
+- Pixiv artwork pages support free single original downloads and one ZIP per multi-page artwork, using the original files supplied by Pixiv. Missing originals stop the ZIP.
+
+## 1.3.1 — 2026-12-26（本地预览 · 中文字形与语言选择）
+
+- The popup now follows the language selected in Settings & License or the Usage & Privacy Notice. Both pages keep the automatic browser language option, with a clearer label in all five languages.
+- Simplified Chinese, Traditional Chinese, Japanese, and Korean now use separate font families in the popup, settings, notice, and on-page video menus. The local website uses the same language-specific font choices.
+
+## 1.3.0 — 2026-12-26（海外版全面升级：真 5 国语言、日韩主流视频站实测适配、新图标与全套多语种商店素材）
+
+> **Summary**
+> Major overseas & East-Asia quality release: true 5-language native UI (`en`, `ja`, `ko`, `zh-CN`, `zh-TW`) auto-following browser locale, live-verified support for major Japanese & Korean video platforms (while keeping Bilibili, CCTV, Weibo, X, Vimeo, Reddit, Twitch, Dailymotion intact and strictly blocking YouTube/TikTok/Douyin), Stripe-only `$6.99` lifetime licensing across all languages, non-blocking first-use disclosure, 2-step rating funnel, redesigned extension icon, and pure-English/JA/KO store graphics.
+
+### Highlights & Changes in 1.3.0
+- **True 5-language native UI & browser auto-detection (`en`, `ja`, `ko`, `zh-CN`, `zh-TW`)**: Replaced the old 2-button `中文/EN` toggle with a compact 5-language `<select>` (`Auto` + `English`, `日本語`, `한국어`, `简体中文`, `繁體中文`) across `popup.html`, `settings.html`, and `welcome.html`; defaults to English when the browser locale is outside the 5 languages, and cleaned `_locales/` down to the 5 genuinely localized Chrome locales (removing untranslated stub folders `de`, `es`, `fr`, `pt_BR`, `ru`).
+- **Live-verified JP & KR video platform compatibility (preserving domestic platforms)**:
+  - **Niconico (`nicovideo.jp`)**: Fixed duplicate audio-only HLS card by propagating `audioUrls` and `subtitleUrls` from `probePlaylist()` into `master.variantUrls`, while preserving AES-128 encrypted fMP4 video+audio MP4 muxing.
+  - **FC2 Video (`video.fc2.com`)**: Propagated HTML5 `<video>` `videoWidth`/`videoHeight` to single-variant media HLS streams so real resolution displays instead of `Quality unknown`.
+  - **CHZZK VOD (`chzzk.naver.com/video/*`)**: Added Naver playback XML detection (`play.vod.naver.com/v*/playback/*` with `Accept: application/xml`) and automatic in-place upgrade from `nvod:m3u` to multi-quality HLS master playlists (`1080p`/`720p`/etc.).
+  - **SOOP VOD (`vod.sooplive.com`, `sooplive.co.kr`) & TwitCasting VOD (`twitcasting.tv`)**: Verified HLS detection and added on-page hover download buttons across all 6 JP/KR hosts while retaining Bilibili, CCTV, Weibo, X, Vimeo, Reddit, Twitch, and Dailymotion; YouTube, TikTok, and Douyin remain strictly excluded.
+- **Unified global Stripe licensing & brand polish**: Removed WeChat QR payment flow and legacy `cheung.cn@gmail.com` references from the extension UI and release boundary; unified on Stripe `$6.99` one-time lifetime upgrade (up to 3 devices) across all 5 languages, updated publisher identity to **JohnWish Studio** (`johnwish1590@gmail.com`), and auto-hid the Weibo photo directory control for non-Chinese users.
+- **Smoother onboarding & feedback UX**: Made first-run usage disclosure non-blocking (inline dismissible banner in popup + full 5-language `welcome.html` accessible anytime; first download never blocked by `DISCLOSURE_REQUIRED`), and upgraded the review prompt to a 2-step funnel after 3 completed downloads.
+- **Redesigned icon & store visuals**: Replaced the abstract wave logo with an unmistakable download-arrow Flow icon (`icons/web-video-downloader-flow.svg`, 16/32/48/128px PNGs) and rendered localized 1280×800 screenshots (EN/JA/KO/ZH-CN/ZH-TW) plus pure-English `440×280` and `1400×560` promo tiles.
+
+## 1.2.4 — 2026-12-13（源码已公开；商店已发布）
 
 > **Summary of all upgrades since the previous public release (`1.2.0` → `1.2.4`)**
 > This release delivers full MP4 A/V sync preservation (`edts`/`elst`), a hardened segmented subtitle engine covering discontinuity & clock-reset edge cases, smart silent-video detection, exact saved-filename display, reliable audio-only retries, and flicker-free popup task controls.

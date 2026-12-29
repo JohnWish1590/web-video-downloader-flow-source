@@ -1,8 +1,8 @@
 # Web Video Downloader Flow Privacy Policy
 
-Effective date: 2026-12-09
+Effective date: 2026-12-26
 
-Web Video Downloader Flow helps a user discover video, audio, and subtitle media on supported webpages they are viewing, choose an available quality, and save media that the user is authorized to save. This policy describes the extension and its optional license service.
+Web Video Downloader Flow (published by **JohnWish Studio**) helps users discover video, audio, and subtitle media on supported webpages they are viewing, choose an available quality, and save media that the user is authorized to save. This policy describes the extension and its optional license service.
 
 ## Information handled by the extension
 
@@ -13,7 +13,7 @@ The extension processes the following information locally in your browser to pro
 - language/theme preferences, short-lived task state, download count for UI prompts, and temporary media metadata stored locally in Chrome storage;
 - when using video quota or optional registration: a random client identifier, a random device identifier, a user-entered license key, an authorization token, a short operation identifier, and (during license activation only) a SHA-256 hashed coarse device fingerprint (platform, CPU core count, device memory, and time zone) used solely for same-device reinstall recovery.
 
-YouTube downloads (including Shorts, embedded players, and media CDN sources), TikTok, and Douyin are unsupported and excluded. X/Weibo photo URLs and subtitle tracks are processed locally without contacting the license service.
+YouTube downloads (including Shorts, embedded players, and media CDN sources), TikTok, and Douyin are unsupported and excluded. Photo URLs and subtitle tracks are processed locally without contacting the license service.
 
 ## Optional authorization service
 
@@ -21,11 +21,11 @@ When a user downloads a video using the free quota (5 videos per hour) or activa
 
 ## Payments
 
-Stripe processes payment details on its own checkout page. The extension does not request or store credit card numbers or banking credentials. Users who voluntarily choose manual WeChat payment may email payment proof to receive a license key; those emails are used solely to verify payment and deliver the key.
+Stripe processes payment details on its own checkout page. The extension does not request or store credit card numbers or banking credentials.
 
-## First-run notice and user responsibility
+## Usage notice and user responsibility
 
-Before writing any file, the extension requires confirming a usage notice (inline in the popup or on `welcome.html`). The acknowledgement timestamp is stored locally in Chrome storage and is never transmitted.
+The extension displays a clear usage and copyright notice on first use (inline inside the popup and always accessible at `welcome.html` and in Settings). Initiating a download or dismissing the notice records a local acknowledgement timestamp in Chrome storage that is never transmitted.
 
 ## Sharing, security, and limited use
 
@@ -33,4 +33,4 @@ We do not sell user data, use it for advertising, or build browsing profiles. Al
 
 ## User choices and contact
 
-The extension works without registration (5 free video downloads per hour; unlimited free photos and subtitles). Licensed users may deactivate a device directly from Settings at any time. For privacy questions or server-side license record requests, contact `cheung.cn@gmail.com`.
+The extension works without registration (5 free video downloads per hour; unlimited free original photos and subtitles). Licensed users may deactivate a device directly from Settings at any time. For privacy questions or server-side license record requests, contact **JohnWish Studio** at `johnwish1590@gmail.com`.
